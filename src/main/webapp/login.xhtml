@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+<f:view>
+    <h:head></h:head>
+    <h:body>
+
+        <h2>Login</h2>
+
+        <h:form>
+
+            <h:inputText value="#{loginBean.username}" placeholder="Username"/>
+            <h:inputSecret value="#{loginBean.password}" placeholder="Password"/>
+
+            <h:commandButton value="Login" action="#{loginBean.login}" />
+
+            <h:outputText value="#{loginBean.errorMessage}" />
+
+        </h:form>
+
+    </h:body>
+</f:view>
+</html>

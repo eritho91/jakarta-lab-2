@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+<f:view>
+    <h:head></h:head>
+    <h:body>
+
+        <h2>Chat</h2>
+
+        <input type="text" id="message" />
+        <button onclick="sendMessage()">Send</button>
+
+        <ul id="messages"></ul>
+
+        <script>
+            let socket = new WebSocket("ws://localhost:8080/websocket-server/chat");
+
+            socket.onmessage = function(event) {
+                let li = document.createElement("li");
+                li.textContent = event.data;
+                document.getElementById("messages").appendChild(li);
+            };
+
+            function sendMessage() {
+                let input = document.getElementById("message");
+                socket.send(input.value);
+                input.value = "";
+            }
+        </script>
+
+    </h:body>
+</f:view>
+</html>
